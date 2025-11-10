@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apply font families via Tailwind theme() */
+@layer base {
+  body { font-family: theme('fontFamily.mono'); }
+  h1, h2, h3, .h { font-family: theme('fontFamily.serif'); }
+}
+
+/* ================= Design tokens ================= */
+:root {
+  --bg: 255 255 255;      /* white */
+  --surface: 248 250 252;  /* slate-50 */
+  --text: 15 23 42;        /* slate-900 */
+  --muted: 71 85 105;      /* slate-600 */
+  --border: 226 232 240;   /* slate-200 */
+  --accent: 14 165 233;    /* sky-500 */
+  --accent-2: 34 211 238;  /* cyan-400 */
+
+  /* Mesh hues */
+  --mesh-1: 14 165 233;
+  --mesh-2: 34 211 238;
+  --mesh-3: 168 85 247;    /* purple-500 */
+}
+.dark {
+  --bg: 2 6 23;            /* slate-950 */
+  --surface: 15 23 42;     /* slate-900 */
+  --text: 241 245 249;     /* slate-100 */
+  --muted: 148 163 184;    /* slate-400 */
+  --border: 30 41 59;      /* slate-800 */
+  --accent: 34 211 238;    /* cyan-400 */
+  --accent-2: 14 165 233;  /* sky-500 */
+}
+
+/* Base app styles */
+html { scroll-behavior: smooth; }
+body {
+  @apply antialiased;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+}
+.container-x { @apply max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8; }
+.section-y { @apply py-20 sm:py-24; }
+
+/* Reusable pieces */
+.card {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+  @apply rounded-2xl shadow-card transition-all;
+}
+.badge {
+  @apply text-xs px-2.5 py-1 rounded-full border;
+  border-color: rgb(var(--border));
+}
+.btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition; }
+.btn-primary {
+  @apply text-white;
+  background-image: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent-2)));
+}
+.btn-secondary {
+  @apply border;
+  border-color: rgb(var(--border));
+  background: rgb(var(--surface));
+}
+
+/* ======= Bespoke Background Layer ======= */
+.app-bg {
+  pointer-events: none;
+  position: fixed;
+  inset: -10vh -10vw;
+  z-index: -10;
+  background:
+    radial-gradient(40vw 40vw at 15% 20%, rgba(var(--mesh-1) / .16), transparent 60%),
+    radial-gradient(30vw 30vw at 85% 10%, rgba(var(--mesh-2) / .18), transparent 60%),
+    radial-gradient(35vw 35vw at 70% 70%, rgba(var(--mesh-3) / .15), transparent 60%);
+  filter: saturate(120%) blur(0.4px);
+}
+.app-noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)' opacity='.8'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+.spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -8;
+  background: radial-gradient(
+    250px 250px at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-2) / .28),
+    transparent 60%
+  );
+  transition: background 200ms ease-out;
+}
+
+/* Animated utils */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
